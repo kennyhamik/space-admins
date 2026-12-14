@@ -33,13 +33,13 @@ public class AdminController {
             } catch (Exception ignored) {}
         }
         admins.addAll(List.of(
-                new AdminInfo("Shamil_Mayakov", "[Mayakov]", "Space [32]", "ГА", 6, "https://vk.com/id434979834", "https://forum.arizona-rp.com/members/609713/"),
-                new AdminInfo("Julian_Akamatsu", "[Julian]", "Space [32]", "ЗГА", 6, "https://vk.com/id709707367", "https://forum.arizona-rp.com/members/823901/"),
-                new AdminInfo("Santiago_Outside", "[S.Outside]", "Space [32]", "Куратор", 5, "https://vk.com/id516198829", "https://forum.arizona-rp.com/members/605888/"),
-                new AdminInfo("Alexey_Masfo", "[Masfo]", "Space [32]", "Старший куратор", 5, "https://vk.com/id252055308", "https://forum.arizona-rp.com/members/2017155/"),
-                new AdminInfo("Tommy_Florence", "[T.Florence]", "Space [32]", "Куратор", 5, "https://vk.com/id479254461", "https://forum.arizona-rp.com/members/2179973/"),
-                new AdminInfo("Arti_Foot", "[Арти]", "Space [32]", "Куратор тех. части", 5, "https://vk.com/id826053093", "https://forum.arizona-rp.com/members/2101240/"),
-                new AdminInfo("Michael_Heiliger", "[M.Heiliger]", "Space [32]", "Куратор Event", 5, "https://vk.com/id786326121", "https://forum.arizona-rp.com/members/1496160/")
+                new AdminInfo("Shamil_Mayakov", "[Mayakov]", "Space [32]", "ГА", 6, "https://vk.com", "https://arizona-rp.com"),
+                new AdminInfo("Julian_Akamatsu", "[Julian]", "Space [32]", "ЗГА", 6, "https://vk.com", "https://arizona-rp.com"),
+                new AdminInfo("Santiago_Outside", "[S.Outside]", "Space [32]", "Куратор", 5, "https://vk.com", "https://arizona-rp.com"),
+                new AdminInfo("Alexey_Masfo", "[Masfo]", "Space [32]", "Старший куратор", 5, "https://vk.com", "https://arizona-rp.com"),
+                new AdminInfo("Tommy_Florence", "[T.Florence]", "Space [32]", "Куратор", 5, "https://vk.com", "https://arizona-rp.com"),
+                new AdminInfo("Arti_Foot", "[Арти]", "Space [32]", "Куратор тех. части", 5, "https://vk.com", "https://arizona-rp.com"),
+                new AdminInfo("Michael_Heiliger", "[M.Heiliger]", "Space [32]", "Куратор Event", 5, "https://vk.com", "https://arizona-rp.com")
         ));
         saveToFile();
     }
@@ -57,7 +57,7 @@ public class AdminController {
 
     @PostMapping("/import")
     public ResponseEntity<?> importFromBBCode(@RequestBody Map<String, String> payload) {
-        String pass = payload.getOrDefault("password", "");
+        String pass = payload.getOrDefault("password", "").trim();
         if (!ADMIN_PASSWORD.equals(pass)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Неверный пароль!"));
         }
@@ -89,7 +89,7 @@ public class AdminController {
             }
             if (urls.isEmpty()) continue;
 
-            String vk = urls.get(0)[0].replace("http://vk.ru/", "https://vk.com/");
+            String vk = urls.get(0)[0].replace("http://vk.ru", "https://vk.com");
             String firstText = urls.get(0)[1].replaceAll("\\[/?(COLOR|SIZE|B|I|U|FONT|PLAIN)[^\\]]*\\]", "").trim();
 
             String tag = "";
@@ -100,7 +100,7 @@ public class AdminController {
             }
 
             String nick = firstText.replaceAll("\\[[^\\]]*\\]", "").trim();
-            String forum = urls.size() > 1 ? urls.get(1)[0] : "https://forum.arizona-rp.com";
+            String forum = urls.size() > 1 ? urls.get(1)[0] : "https://arizona-rp.com";
             String role = urls.size() > 1
                     ? urls.get(1)[1].replaceAll("\\[[^\\]]*\\]", "").trim()
                     : cleanLine.replaceAll("\\[URL[\\s\\S]*?\\[/URL\\]", "").replaceAll("^[\\s\\-–—:|]+", "").trim();
